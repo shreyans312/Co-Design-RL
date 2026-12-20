@@ -10,7 +10,6 @@ from gymnasium import spaces
 sys.path.insert(0, str(Path(__file__).with_name("stochastic-model")))
 
 from config import get_default_config, validate_config  # noqa: E402
-from cauz_model import generate_cauz_like_dataset  # noqa: E402
 from data import DEFAULT_YEAR, generate_dataset, load_dataset  # noqa: E402
 from simulator import EnergySystemSimulator  # noqa: E402
 from stochastic import generate_episode_scenario  # noqa: E402
@@ -64,6 +63,8 @@ class EnergySystemEnv(gym.Env):
             # Reconstructed real building data (see stochastic-model/prepare_cauz_dataset.py).
             self.data = load_dataset(CAUZ_DATASET_PATH)
         elif dataset == "cauz_model":
+            from cauz_model import generate_cauz_like_dataset
+
             # Generator fitted to that data (see stochastic-model/cauz_model.py); a new year per seed.
             self.data = generate_cauz_like_dataset(seed=seed)
         else:
