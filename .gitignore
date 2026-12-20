@@ -5,3 +5,15 @@ __pycache__/
 .DS_Store
 .env
 .vscode/
+
+# Keep generated experiments local; explicitly stage baseline results for publication
+/runs/*
+!/runs/ddpg_lognormal/
+!/runs/ddpg_lognormal_improved/
+!/runs/ppo_gmm/
+!/runs/ppo_lognormal/
+!/runs/sb3_fixed_ppo_seed42/
+!/runs/sb3_envpg_seed42/
+/runs/sb3_envpg_seed42/*
+!/runs/sb3_envpg_seed42/fixed/
+/references/

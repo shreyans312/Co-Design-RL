@@ -4,7 +4,7 @@ This experiment changes the input dataset only. It uses `stochastic-model/cauz_d
 
 The baseline custom co-design DDPG protocol is `ddpg_lognormal_improved`, training seed 43, dataset seed 42 (recorded but not used to regenerate the fixed CSV), 500 iterations, 32 episodes per iteration, 168 hours per episode, 10% design warmup, action-noise standard deviation 0.30 decreasing to 0.05, frozen-actor design scoring, 32 matched validation episodes every 5 iterations, and checkpointing every 5 iterations. This repeats the earlier frozen-scoring settings and changes only the dataset source. There are 8 unique sampled designs per iteration, each evaluated on 4 common training scenarios. Frozen scoring adds 32 further training-split simulations at each active design update. Validation selects checkpoints; it is not an unseen-week test.
 
-The CSV SHA-256 is `e9e9c987dc370a67bfe31db232ad657f6314cd5a4e855775a91a6bd990c77c45`. The training configuration and checkpoints record the selected dataset and hash; evaluators reject a changed CSV. The four validation weeks remain excluded from training episode selection. Costs on this environment must not be compared directly with the old synthetic-2026 grid, which is archived at `references/synthetic_2026_frozen_ddpg_grid/`.
+The CSV SHA-256 is `e9e9c987dc370a67bfe31db232ad657f6314cd5a4e855775a91a6bd990c77c45`. The training configuration and checkpoints record the selected dataset and hash; evaluators reject a changed CSV. The four validation weeks remain excluded from training episode selection. Costs on this environment must not be compared directly with results from the synthetic 2026 dataset.
 
 Run from the repository root with the environment's Python interpreter and a fresh output directory:
 

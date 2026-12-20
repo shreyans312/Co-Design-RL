@@ -62,14 +62,6 @@ Network architecture: MLP policy with `net_arch=[256, 256]`.
 
 Each model zip is about 2.3 MB.
 
-## Not included (in `runs/`)
-
-The script itself has constant exploration noise and 1-step TD. The experiment wrappers in `runs/` patch it for variations:
-
-- `noise_decay.py`: `NoiseDecay` callback, sigma_t = sigma0 * exp(-rate * t).
-- `nstep_buffer.py`: `NStepReplayBuffer` for n-step returns (use `--gamma` = gamma^n).
-- `run_sb3_*.py`: wrappers that set `sys.argv`, disable TensorBoard and apply the above, one per experiment.
-
 ## Notes
 
 - The saved replay buffer is not part of the output, so a stopped run cannot be resumed.

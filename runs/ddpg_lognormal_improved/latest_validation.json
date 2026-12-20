@@ -1,0 +1,12 @@
+{
+  "model": "ddpg_lognormal_improved",
+  "split": "validation",
+  "episodes": 32,
+  "sampled_designs": true,
+  "mean_reward_chf": -84.26070990348504,
+  "std_reward_chf": 9.890695623453565,
+  "mean_cost_chf": 84.26070990348504,
+  "mean_pv_capacity_kwp": 8.527435302734375,
+  "mean_battery_capacity_kwh": 6.421808242797852,
+  "max_power_balance_error_kw": 1.5543122344752192e-15
+}

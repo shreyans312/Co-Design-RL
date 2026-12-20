@@ -1,0 +1,20 @@
+{
+  "mode": "fixed",
+  "steps": 2688000,
+  "seed": 42,
+  "data_seed": 42,
+  "dataset": "synthetic",
+  "initial": [
+    6.6,
+    4.5
+  ],
+  "gamma": 0.99,
+  "warmup_blocks": 25,
+  "design_lr": 0.01,
+  "validation_seed": 1000042,
+  "assessment_seed": 70000000,
+  "perturbation": 0.05,
+  "extra_training_episodes_per_update": 0,
+  "torch": "2.8.0",
+  "sb3": "2.9.0"
+}

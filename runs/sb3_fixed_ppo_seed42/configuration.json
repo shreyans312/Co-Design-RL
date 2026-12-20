@@ -1,0 +1,31 @@
+{
+  "design": [
+    6.6,
+    4.5
+  ],
+  "seed": 42,
+  "dataset_seed": 42,
+  "dataset": "synthetic",
+  "steps": 2688000,
+  "ppo": {
+    "n_steps": 1344,
+    "batch_size": 64,
+    "n_epochs": 4,
+    "learning_rate": 0.0001,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "vf_coef": 0.5,
+    "ent_coef": 0.0
+  },
+  "hidden_sizes": [
+    128,
+    128,
+    128
+  ],
+  "validation_seed": 1000042,
+  "assessment_seed": 70000000,
+  "ddpg_reference": "runs/sb3_envpg_seed42/fixed",
+  "sb3": "2.9.0",
+  "torch": "2.8.0"
+}
