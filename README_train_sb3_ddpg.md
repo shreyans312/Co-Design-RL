@@ -23,7 +23,7 @@ Trains a Stable-Baselines3 DDPG agent to control the household energy system (PV
 
 ## Usage
 
-Run from `MCD310/`:
+Run from the repository root with your Python environment active.
 
 ```bash
 python train_sb3_ddpg.py --pv-capacity-kwp 6.6 --battery-capacity-kwh 4.5 --total-timesteps 100000 --output-dir runs/my_run
@@ -58,7 +58,7 @@ Network architecture: MLP policy with `net_arch=[256, 256]`.
 - `best_model/best_model.zip`: best model by mean validation reward.
 - `eval_logs/evaluations.npz`: `timesteps` and `results` (per-episode eval rewards), read with `numpy.load`.
 - `final_model.zip`: model at the end of training (only written if training finishes).
-- `tensorboard/`: TensorBoard logs. The script enables these by default, so TensorBoard must be installed or the run wrapper must pass `tensorboard_log=None` (the scripts in `runs/` do).
+- `tensorboard/`: Optional logs. Install `tensorboard` and pass `--tensorboard` to enable them.
 
 Each model zip is about 2.3 MB.
 

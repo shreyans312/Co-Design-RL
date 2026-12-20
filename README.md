@@ -43,6 +43,8 @@ python -u train_sb3_envpg.py fixed runs/sb3_ddpg_fixed_seed42
 
 The mixture trainer runs `ddpg_lognormal`, `ddpg_lognormal_improved`, `ppo_gmm`, and `ppo_lognormal`. Pass a single model name for an individual run. The historical synthetic design sweep is in [references/synthetic_2026_frozen_ddpg_grid](references/synthetic_2026_frozen_ddpg_grid/).
 
+See the [standalone SB3 DDPG guide](README_train_sb3_ddpg.md) and the [Cauz data experiment](experiments/cauz_2021/README.md) for those setups. On Windows, the legacy batch launchers under `runs/` use the active Python environment.
+
 ## Logs and results
 
 ```bash
@@ -51,4 +53,4 @@ python -m unittest test_envpg test_envpg_ppo
 jupyter lab results_analysis.ipynb
 ```
 
-Use a fresh output directory and log filename for each run. EnvPG saves the configuration, training CSV, final and validation-best checkpoints, and per-scenario final assessment. The notebook covers the mixture runs. Keep completed comparisons and their configurations together.
+Use a fresh output directory and log filename for each run. EnvPG saves the configuration, training CSV, final and validation-best checkpoints, and per-scenario final assessment. The notebook covers the mixture runs. Keep completed comparisons and their configurations together. When committing results, stage the specific run files you intend to publish.

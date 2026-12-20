@@ -214,6 +214,7 @@ def main() -> None:
     parser.add_argument("--eval-freq", type=int, default=5_000)
     parser.add_argument("--n-eval-episodes", type=int, default=20)
     parser.add_argument("--output-dir", type=Path, default=Path("runs/sb3_ddpg"))
+    parser.add_argument("--tensorboard", action="store_true", help="Write TensorBoard logs (requires tensorboard)")
     args = parser.parse_args()
 
     train_env = build_env(
@@ -255,7 +256,7 @@ def main() -> None:
         policy_kwargs={"net_arch": [256, 256]},
         seed=args.seed,
         verbose=1,
-        tensorboard_log=str(args.output_dir / "tensorboard"),
+        tensorboard_log=str(args.output_dir / "tensorboard") if args.tensorboard else None,
     )
 
     eval_callback = EvalCallback(
