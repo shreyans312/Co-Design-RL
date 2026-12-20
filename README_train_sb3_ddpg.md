@@ -1,6 +1,6 @@
 # train_sb3_ddpg.py
 
-Trains a Stable-Baselines3 DDPG agent to control the household energy system (PV, battery, EV, grid) for a **fixed PV/battery design**. It is a control-policy baseline, comparable to the "best two-step" scenario: it does not do the design co-optimisation that `CoDesignTrainer` in `train_rl.py` does (see `train_sb3_codesign.py` for that).
+Trains a Stable-Baselines3 DDPG controller at a fixed PV and battery design. For the mixture-based co-design experiments, see [the main README](README.md).
 
 ## What the script contains
 
