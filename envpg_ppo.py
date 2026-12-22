@@ -8,12 +8,13 @@ from stable_baselines3.common.logger import Logger
 from rl_config import PPO_CONFIG
 
 
-def make_ppo(seed, gamma, horizon, episodes, checkpoint=None):
+def make_ppo(seed, gamma, horizon, episodes, checkpoint=None, learning_rate=None, target_kl=None):
     config = PPO_CONFIG["algorithm"]
     # The building simulator supplies complete episodes outside SB3's collector
     model = PPO("MlpPolicy", None, device="cpu", seed=seed, gamma=gamma,
                 n_steps=horizon * episodes, batch_size=config["minibatch_size"],
-                learning_rate=config["learning_rate"], n_epochs=config["epochs"],
+                learning_rate=config["learning_rate"] if learning_rate is None else learning_rate,
+                target_kl=target_kl, n_epochs=config["epochs"],
                 gae_lambda=config["gae_lambda"], clip_range=config["clip_ratio"],
                 vf_coef=config["value_coefficient"], ent_coef=0.,
                 policy_kwargs=dict(net_arch=list(config["hidden_sizes"])),
@@ -51,6 +52,17 @@ def distribution(model, observations):
 def bounded_log_prob(log_probs, latent):
     log_jac = 2 * (np.log(2.) - latent - torch.nn.functional.softplus(-2 * latent))
     return log_probs - log_jac.sum(-1)
+
+
+@torch.no_grad()
+def discounted_cost_to_go(costs, gamma):
+    """Discount observed costs within each finite week, without bootstrapping."""
+    returns = torch.empty_like(costs)
+    running = torch.zeros_like(costs[:, 0])
+    for hour in reversed(range(costs.shape[1])):
+        running = costs[:, hour] + gamma * running
+        returns[:, hour] = running
+    return returns
 
 
 @torch.no_grad()

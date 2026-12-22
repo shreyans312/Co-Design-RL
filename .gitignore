@@ -6,7 +6,6 @@ __pycache__/
 .env
 .vscode/
 
-# Keep generated experiments local; explicitly stage baseline results for publication
 /runs/*
 !/runs/ddpg_lognormal/
 !/runs/ddpg_lognormal_improved/
@@ -17,3 +16,5 @@ __pycache__/
 /runs/sb3_envpg_seed42/*
 !/runs/sb3_envpg_seed42/fixed/
 /references/
+CONTEXT.md
+EPFL_TH10718.pdf

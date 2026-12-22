@@ -8,6 +8,13 @@ from envpg_ppo import fill_buffer
 
 
 class PPOIntegration(unittest.TestCase):
+    def test_finite_week_cost_to_go_does_not_cross_resets(self):
+        from envpg_ppo import discounted_cost_to_go
+
+        costs = torch.tensor([[1., 2., 4.], [12., 0., 8.]])
+        torch.testing.assert_close(discounted_cost_to_go(costs, .5),
+                                   torch.tensor([[3., 4., 4.], [14., 4., 8.]]))
+
     def test_nominal_policy_and_gradient(self):
         torch.set_num_threads(1)
         data = load_experiment_dataset(dict(dataset="synthetic", dataset_days=365, dataset_seed=42))
